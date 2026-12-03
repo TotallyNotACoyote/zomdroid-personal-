@@ -12,6 +12,8 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Toast;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -58,6 +60,22 @@ public class InputControlsView extends View {
     private final Context context;
     private String controlsSavePath = null;
     private boolean overlayHidden = false;
+    private static final long AUTO_HIDE_DELAY_MS = 4000L;
+    private final Handler autoHideHandler = new Handler(Looper.getMainLooper());
+    private final Runnable autoHideRunnable = () -> {
+        if (!isEditMode && !overlayHidden) {
+            overlayHidden = true;
+            applyInputMode(currentInputMode);
+            invalidate();
+        }
+    };
+
+    private void resetAutoHideTimer() {
+        autoHideHandler.removeCallbacks(autoHideRunnable);
+        if (!isEditMode) {
+            autoHideHandler.postDelayed(autoHideRunnable, AUTO_HIDE_DELAY_MS);
+        }
+    }
     private boolean isKeyboardConnected = false;
     private KeyboardToggleListener keyboardToggleListener;
     private float renderScale = 1f;
@@ -171,6 +189,7 @@ public class InputControlsView extends View {
         }
         if (currentInputMode != null) {
             applyInputMode(currentInputMode);
+        resetAutoHideTimer();
         }
     }
 
@@ -246,6 +265,12 @@ public class InputControlsView extends View {
             }
             return gestureDetector.onTouchEvent(e);
         } else {
+            if (overlayHidden && e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                overlayHidden = false;
+                applyInputMode(currentInputMode);
+                invalidate();
+            }
+            resetAutoHideTimer();
             int action = e.getActionMasked();
             boolean consumed = false;
             // Эти события несут состояние всех pointers — их лучше раздать всем
@@ -325,6 +350,11 @@ public class InputControlsView extends View {
 
     public void setEditMode(boolean value) {
         this.isEditMode = value;
+        if (value) {
+            autoHideHandler.removeCallbacks(autoHideRunnable);
+        } else {
+            resetAutoHideTimer();
+        }
     }
 
     public void loadControlElementsFromDisk() {
@@ -405,6 +435,7 @@ public class InputControlsView extends View {
 
     @Override
     protected void onDetachedFromWindow() {
+        autoHideHandler.removeCallbacks(autoHideRunnable);
         super.onDetachedFromWindow();
     }
 
