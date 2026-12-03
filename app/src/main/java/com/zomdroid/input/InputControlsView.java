@@ -627,7 +627,6 @@ public class InputControlsView extends View {
          invalidate();
      }
         }
-    }
 
     private boolean isOverlayToggleElement(AbstractControlElement element) {
         for (GLFWBinding binding : element.getBindings()) {
