@@ -55,7 +55,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.zomdroid"
+        applicationId = "com.zomdroid.tnac"
         minSdk = 30
         targetSdk = 35
         versionCode = 154
