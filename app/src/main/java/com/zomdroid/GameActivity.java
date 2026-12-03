@@ -910,6 +910,7 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
             if (binding != null && binding.inputControlsView != null) {
                 binding.inputControlsView.hideOverlayNow();
             }
+        }
         if (kc == KeyEvent.KEYCODE_BACK && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
             if (event.getRepeatCount() == 0) {
                 boolean pressed = event.getAction() == KeyEvent.ACTION_DOWN;
@@ -941,7 +942,7 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
         }
 
         return super.dispatchKeyEvent(event);
-    }
+        }
         @Override
  public boolean dispatchGenericMotionEvent(MotionEvent event) {
      if ((event.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
