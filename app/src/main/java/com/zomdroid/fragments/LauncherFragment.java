@@ -285,6 +285,11 @@ public class LauncherFragment extends Fragment {
                                     startActivity(probe);
                                     return true;
                                 });
+                        popupMenu.getMenu().add("Add to home screen")
+                             .setOnMenuItemClickListener(item -> {
+                                 com.zomdroid.LauncherActivity.pinInstanceShortcut(requireContext(), gameInstance);
+                                 return true;
+                             });
                     }
 
                     popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
