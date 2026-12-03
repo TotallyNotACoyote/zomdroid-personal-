@@ -907,8 +907,8 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
         if (dev != null && !dev.isVirtual()
                 && ((dev.getSources() & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
                 || (dev.getSources() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK)) {
-            if (binding != null && binding.inputControlsView != null) {
-                binding.inputControlsView.hideOverlayNow();
+            if (binding != null && binding.inputControlsV != null) {
+                binding.inputControlsV.hideOverlayNow();
             }
         }
         if (kc == KeyEvent.KEYCODE_BACK && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
@@ -953,8 +953,8 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
          float ry = event.getAxisValue(MotionEvent.AXIS_RZ);
          if (Math.abs(lx) > 0.2f || Math.abs(ly) > 0.2f
                  || Math.abs(rx) > 0.2f || Math.abs(ry) > 0.2f) {
-             if (binding != null && binding.inputControlsView != null) {
-                 binding.inputControlsView.hideOverlayNow();
+             if (binding != null && binding.inputControlsV != null) {
+                 binding.inputControlsV.hideOverlayNow();
              }
          }
      }
