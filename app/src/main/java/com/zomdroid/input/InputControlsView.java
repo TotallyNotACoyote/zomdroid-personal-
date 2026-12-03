@@ -619,6 +619,15 @@ public class InputControlsView extends View {
         applyInputMode(currentInputMode);
         invalidate();
     }
+        public void hideOverlayNow() {
+     autoHideHandler.removeCallbacks(autoHideRunnable);
+     if (!isEditMode && !overlayHidden) {
+         overlayHidden = true;
+         applyInputMode(currentInputMode);
+         invalidate();
+     }
+        }
+    }
 
     private boolean isOverlayToggleElement(AbstractControlElement element) {
         for (GLFWBinding binding : element.getBindings()) {
