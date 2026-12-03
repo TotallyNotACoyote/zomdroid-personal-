@@ -903,6 +903,13 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
         // Back from a mouse source, which left the game for the home screen. Pojav and Zalith treat
         // that Back as the right click, and so do we. When the click already came in as a mouse
         // button (onGenericMotionEvent), it is not sent twice.
+        InputDevice dev = event.getDevice();
+        if (dev != null && !dev.isVirtual()
+                && ((dev.getSources() & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
+                || (dev.getSources() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK)) {
+            if (binding != null && binding.inputControlsView != null) {
+                binding.inputControlsView.hideOverlayNow();
+            }
         if (kc == KeyEvent.KEYCODE_BACK && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
             if (event.getRepeatCount() == 0) {
                 boolean pressed = event.getAction() == KeyEvent.ACTION_DOWN;
@@ -934,6 +941,23 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
         }
 
         return super.dispatchKeyEvent(event);
+    }
+        @Override
+ public boolean dispatchGenericMotionEvent(MotionEvent event) {
+     if ((event.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
+             && event.getAction() == MotionEvent.ACTION_MOVE) {
+         float lx = event.getAxisValue(MotionEvent.AXIS_X);
+         float ly = event.getAxisValue(MotionEvent.AXIS_Y);
+         float rx = event.getAxisValue(MotionEvent.AXIS_Z);
+         float ry = event.getAxisValue(MotionEvent.AXIS_RZ);
+         if (Math.abs(lx) > 0.2f || Math.abs(ly) > 0.2f
+                 || Math.abs(rx) > 0.2f || Math.abs(ry) > 0.2f) {
+             if (binding != null && binding.inputControlsView != null) {
+                 binding.inputControlsView.hideOverlayNow();
+             }
+         }
+     }
+     return super.dispatchGenericMotionEvent(event);
     }
 
     private boolean isTruePhysicalKeyboardEvent(KeyEvent event) {
